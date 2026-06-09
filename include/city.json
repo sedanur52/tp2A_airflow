@@ -1,0 +1,23 @@
+[
+  {
+    "ville": "Paris",
+    "date_mesure": "2025-06-16T12:00",
+    "temperature": 22.5,
+    "humidite": 65,
+    "vitesse_vent": 14.2
+  },
+  {
+    "ville": "Lyon",
+    "date_mesure": "2025-06-16T12:00",
+    "temperature": 24.1,
+    "humidite": 58,
+    "vitesse_vent": 10.5
+  },
+  {
+    "ville": "Marseille",
+    "date_mesure": "2025-06-16T12:00",
+    "temperature": 27.8,
+    "humidite": 55,
+    "vitesse_vent": 18.3
+  }
+]

@@ -1,0 +1,8 @@
+logs/
+output/
+temp/
+__pycache__/
+*.log
+*.tmp   
+*.pyc
+
