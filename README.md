@@ -1,142 +1,32 @@
-# TP2A - Ingestion API Météo avec Airflow
+# TP 2B - Pipeline d'Ingestion Météo avec Apache Airflow & PostgreSQL
 
-## Objectif
+Ce projet met en place un pipeline de données automatisé (DAG) avec **Apache Airflow** orchestré sous **Docker**. Il extrait les prévisions météo de plusieurs villes via l'API Open-Meteo, transforme les données et les stocke dans une base de données **PostgreSQL**.
 
-Récupérer des données météorologiques depuis l'API Open-Meteo pour plusieurs villes, transformer les données utiles puis générer un aperçu exploitable.
+---
 
-## Architecture du projet
+##  Architecture du Projet
 
-```text
-TP2A_AIRFLOW/
-│
-├── dags/
-│   └── meteo_api_dag.py
-│
-├── include/
-│   ├── city.json
-│   └── transform.py
-│
-├── output/
-│   └── preview.json
-│
-├── logs/
-├── plugins/
-├── docker-compose.yaml
-└── README.md
-```
+* **`dags/meteo_api_dag.py`** : Le code Python définissant le DAG Airflow et l'enchaînement des tâches.
+* **`dags/city.json`** : Fichier de configuration contenant la liste des villes à requêter (Paris, Lyon, Marseille) avec leurs coordonnées géographiques.
+* **`scripts_sql/init_db.sql`** : Script d'initialisation créant les tables cibles dans PostgreSQL (`weather_metrics` et `ingestion_logs`).
 
-## Données sources
+---
 
-Le fichier `city.json` contient la liste des villes à interroger :
+## 🔄 Les Étapes du Pipeline (DAG)
 
-```json
-[
-  { "city": "Paris", "lat": 48.8566, "lon": 2.3522 },
-  { "city": "Lyon", "lat": 45.7640, "lon": 4.8357 },
-  { "city": "Marseille", "lat": 43.2965, "lon": 5.3698 }
-]
-```
+Le DAG `tp2B_meteo_api_postgres` s'exécute quotidiennement (`@daily`) et enchaîne 4 tâches :
 
-## Fonctionnement du DAG
+1. **`extract_api`** : Lit le fichier `city.json`, appelle l'API Open-Meteo pour chaque ville et pousse les données brutes dans XCom.
+2. **`transform_data`** : Récupère les données brutes, extrait les historiques horaires (température, humidité, vent) et les formate.
+3. **`load_postgresql`** : Insère les données nettoyées dans la table SQL `weather_metrics`.
+4. **`log_ingestion_tracking`** : Écrit une ligne de log dans la table `ingestion_logs` pour assurer la traçabilité du run (statut, nombre de villes).
 
-Le DAG est composé de trois étapes :
+---
 
-### 1. extract_api
 
-- Lecture du fichier `city.json`
-- Appel de l'API Open-Meteo pour chaque ville
-- Récupération des données météo
-
-### 2. transform_data
-
-Transformation des données brutes pour ne conserver que les champs utiles :
-
-- ville
-- date_mesure
-- temperature
-- humidite
-- vitesse_vent
-
-### 3. save_json
-
-Sauvegarde des données préparées dans :
-
-```text
-output/preview.json
-```
-j'ai eu un problem à cette étape
-## DAG
-
-```text
-extract_api
-      ↓
-transform_data
-      ↓
-save_json
-```
-
-## Champs retenus
-
-| Champ | Description |
-|---------|---------|
-| ville | Nom de la ville |
-| date_mesure | Date de la mesure |
-| temperature | Température en °C |
-| humidite | Humidité relative (%) |
-| vitesse_vent | Vitesse du vent |
-
-## Exécution
-
-Démarrer Airflow :
-
-```bash
+### 1. Démarrer les conteneurs Docker
+Ouvrez votre terminal PowerShell à la racine du projet et lancez Airflow et PostgreSQL :
+```powershell
 docker compose up -d
-```
-
-Accéder à l'interface :
-
-```text
-http://localhost:8080
-```
-
-Activer puis lancer le DAG :
-
-```text
-tp2A_meteo_api
-```
-
-## Exemple de résultat
-
-```json
-[
-  {
-    "ville": "Paris",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 18.7,
-    "humidite": 75,
-    "vitesse_vent": 10.2
-  },
-  {
-    "ville": "Lyon",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 20.1,
-    "humidite": 68,
-    "vitesse_vent": 8.4
-  },
-  {
-    "ville": "Marseille",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 23.5,
-    "humidite": 60,
-    "vitesse_vent": 15.8
-  }
-]
-```
-
-## Livrables
-
-- DAG Airflow
-- Fichier de configuration des villes
-- Module de transformation
-- Aperçu des données préparées
-- Documentation du projet
+### la sortie de mes 
+docker exec -it tp2a_airflow-postgres-1 psql -U airflow -d airflow -c "SELECT * FROM weather_metrics LIMIT 10;"
