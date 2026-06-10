@@ -72,7 +72,7 @@ tp2A_airflow/
 |--------------------|------------|-------------------|------|--------------|--------------|------------|
 | `postgres_weather` | PostgreSQL | `postgres_weather`| 5432 | `weather_user` | `weather_pass` | `weather_db` |
 
-> ⚠️ Le port à renseigner dans Airflow est `5432` (port interne Docker), et non `5433`
+>  Le port à renseigner dans Airflow est `5432` (port interne Docker), et non `5433`
 > (port exposé sur l'hôte).
 
 ---
@@ -230,12 +230,6 @@ Airflow. Les tâches se sont enchaînées dans l'ordre suivant :
 extract_and_archive → transform_data → quality_gate → load_postgresql → log_success_tracking
 ```
 
-> 📷 *(Ajouter ici screenshot de la grille Airflow avec toutes les tâches en vert)*
-
-> 📷 *(Ajouter ici screenshot du contenu de la table `weather_observations`)*
-
-> 📷 *(Ajouter ici screenshot du contenu de la table `ingestion_runs`)*
-
 ---
 
 ### Cas d'anomalie qualité
@@ -244,9 +238,6 @@ temporairement pour rejeter toutes les températures supérieures à 0 °C.
 
 Le pipeline a détecté l'anomalie, skippé `load_postgresql` et exécuté `log_quality_alert`.
 
-> 📷 *(Ajouter ici screenshot de la grille Airflow avec le chemin d'alerte)*
-
-> 📷 *(Ajouter ici screenshot du contenu de la table `quality_alerts`)*
 
 ---
 
@@ -255,13 +246,10 @@ Le même DAG a été relancé une seconde fois avec le même `run_id` ou les mê
 horodatages d'observation. Aucun doublon n'a été créé dans `weather_observations`
 grâce au UPSERT sur `(city, observed_at)`.
 
-> 📷 *(Ajouter ici screenshot montrant le même nombre de lignes avant et après la relance)*
 
----
 
 ## Limites du travail rendu
 
 - Le pipeline traite les villes séquentiellement (une par une dans la boucle `api_client.py`). Une parallélisation via le `Dynamic Task Mapping` d'Airflow serait plus performante pour un grand nombre de villes.
 - Le contrôle qualité s'arrête à la première anomalie détectée. Une version plus complète collecterait toutes les anomalies avant de décider du branchement.
 - L'archivage local (`/opt/airflow/dags/archive_raw/`) n'est pas externalisé (pas de S3, GCS ou stockage distant). En production, un stockage objet serait préférable.
-- Le `run_id` utilisé comme clé dans `ingestion_runs` suppose qu'un run ne sera tracé qu'une seule fois. En cas de retry du DAG entier avec le même `run_id`, l'INSERT échouerait (contrainte PRIMARY KEY).

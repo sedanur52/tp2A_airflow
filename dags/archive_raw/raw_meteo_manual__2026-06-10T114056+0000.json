@@ -1,0 +1,89 @@
+{
+    "Paris": {
+        "requested_latitude": 48.8566,
+        "requested_longitude": 2.3522,
+        "payload": {
+            "latitude": 48.86,
+            "longitude": 2.3599997,
+            "generationtime_ms": 0.08022785186767578,
+            "utc_offset_seconds": 7200,
+            "timezone": "Europe/Paris",
+            "timezone_abbreviation": "GMT+2",
+            "elevation": 36.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "°C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T13:45",
+                "interval": 900,
+                "temperature_2m": 16.6,
+                "relative_humidity_2m": 57,
+                "wind_speed_10m": 14.4,
+                "weather_code": 3
+            }
+        }
+    },
+    "Lyon": {
+        "requested_latitude": 45.764,
+        "requested_longitude": 4.8357,
+        "payload": {
+            "latitude": 45.760002,
+            "longitude": 4.8399997,
+            "generationtime_ms": 0.3865957260131836,
+            "utc_offset_seconds": 7200,
+            "timezone": "Europe/Paris",
+            "timezone_abbreviation": "GMT+2",
+            "elevation": 184.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "°C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T13:45",
+                "interval": 900,
+                "temperature_2m": 18.8,
+                "relative_humidity_2m": 46,
+                "wind_speed_10m": 11.2,
+                "weather_code": 3
+            }
+        }
+    },
+    "Marseille": {
+        "requested_latitude": 43.2965,
+        "requested_longitude": 5.3698,
+        "payload": {
+            "latitude": 43.3,
+            "longitude": 5.369999,
+            "generationtime_ms": 0.3390312194824219,
+            "utc_offset_seconds": 7200,
+            "timezone": "Europe/Paris",
+            "timezone_abbreviation": "GMT+2",
+            "elevation": 6.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "°C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T13:45",
+                "interval": 900,
+                "temperature_2m": 23.3,
+                "relative_humidity_2m": 38,
+                "wind_speed_10m": 33.7,
+                "weather_code": 3
+            }
+        }
+    }
+}

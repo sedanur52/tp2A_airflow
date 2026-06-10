@@ -41,6 +41,7 @@ def run_quality_check(prepared_rows: list) -> dict:
 
         # Règle 2 : Bornes de température physiquement plausibles
         temperature = row.get("temperature_c")
+    
         if temperature is None or not (-50 <= temperature <= 60):
             logger.error(f"Contrôle Qualité échoué pour '{city}' : température aberrante ({temperature}°C).")
             return {
