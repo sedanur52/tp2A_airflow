@@ -101,6 +101,25 @@ services:
       start_period: 5s
     restart: always
 
+  # --- BASE DE DONNÉES MÉTIER (AJOUT TP4 / TP5) ---
+  postgres_weather:
+    image: postgres:16
+    container_name: postgres_weather
+    environment:
+      POSTGRES_USER: weather_user
+      POSTGRES_PASSWORD: weather_pass
+      POSTGRES_DB: weather_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_weather_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "weather_user", "-d", "weather_db"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: always
+
   redis:
     image: redis:latest
     expose:
@@ -298,3 +317,4 @@ services:
 
 volumes:
   postgres-db-volume:
+  postgres_weather_data:

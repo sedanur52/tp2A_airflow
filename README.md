@@ -1,23 +1,22 @@
-# TP2A - Ingestion API Météo avec Airflow
+# TP5
 
-## Objectif
-
-Récupérer des données météorologiques depuis l'API Open-Meteo pour plusieurs villes, transformer les données utiles puis générer un aperçu exploitable.
 
 ## Architecture du projet
 
-```text
-TP2A_AIRFLOW/
+
 │
 ├── dags/
-│   └── meteo_api_dag.py
+│   └── tp5_meteo_industrial.py
+    └── api_client.py
+    └── transform.py
+    └── quality.py
+
+├── script_sql/
+│   └──init_db.sql
+│
 │
 ├── include/
-│   ├── city.json
-│   └── transform.py
-│
-├── output/
-│   └── preview.json
+│   └── __init__.py
 │
 ├── logs/
 ├── plugins/
@@ -25,65 +24,7 @@ TP2A_AIRFLOW/
 └── README.md
 ```
 
-## Données sources
 
-Le fichier `city.json` contient la liste des villes à interroger :
-
-```json
-[
-  { "city": "Paris", "lat": 48.8566, "lon": 2.3522 },
-  { "city": "Lyon", "lat": 45.7640, "lon": 4.8357 },
-  { "city": "Marseille", "lat": 43.2965, "lon": 5.3698 }
-]
-```
-
-## Fonctionnement du DAG
-
-Le DAG est composé de trois étapes :
-
-### 1. extract_api
-
-- Lecture du fichier `city.json`
-- Appel de l'API Open-Meteo pour chaque ville
-- Récupération des données météo
-
-### 2. transform_data
-
-Transformation des données brutes pour ne conserver que les champs utiles :
-
-- ville
-- date_mesure
-- temperature
-- humidite
-- vitesse_vent
-
-### 3. save_json
-
-Sauvegarde des données préparées dans :
-
-```text
-output/preview.json
-```
-j'ai eu un problem à cette étape
-## DAG
-
-```text
-extract_api
-      ↓
-transform_data
-      ↓
-save_json
-```
-
-## Champs retenus
-
-| Champ | Description |
-|---------|---------|
-| ville | Nom de la ville |
-| date_mesure | Date de la mesure |
-| temperature | Température en °C |
-| humidite | Humidité relative (%) |
-| vitesse_vent | Vitesse du vent |
 
 ## Exécution
 
@@ -102,41 +43,19 @@ http://localhost:8080
 Activer puis lancer le DAG :
 
 ```text
-tp2A_meteo_api
-```
+tp5tp5_meteo_industrial_pipeline
+``
+`
 
-## Exemple de résultat
+## utiliser la commande : 
+Get-Content scripts_sql/init_db.sql | docker compose exec -T postgres_weather psql -U weather_user -d weather_db
 
-```json
-[
-  {
-    "ville": "Paris",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 18.7,
-    "humidite": 75,
-    "vitesse_vent": 10.2
-  },
-  {
-    "ville": "Lyon",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 20.1,
-    "humidite": 68,
-    "vitesse_vent": 8.4
-  },
-  {
-    "ville": "Marseille",
-    "date_mesure": "2025-06-16T00:00",
-    "temperature": 23.5,
-    "humidite": 60,
-    "vitesse_vent": 15.8
-  }
-]
-```
 
-## Livrables
+resultat :
 
-- DAG Airflow
-- Fichier de configuration des villes
-- Module de transformation
-- Aperçu des données préparées
-- Documentation du projet
+time="2026-06-10T10:59:01+02:00" level=warning msg="The \"AIRFLOW_UID\" variable is not set. Defaulting to a blank string."
+time="2026-06-10T10:59:01+02:00" level=warning msg="The \"AIRFLOW_UID\" variable is not set. Defaulting to a blank string."
+time="2026-06-10T10:59:01+02:00" level=warning msg="C:\\Users\\sedan\\tp2A_airflow\\docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE

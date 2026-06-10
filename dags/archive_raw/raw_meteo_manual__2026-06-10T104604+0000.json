@@ -1,0 +1,89 @@
+{
+    "Paris": {
+        "requested_latitude": 48.8566,
+        "requested_longitude": 2.3522,
+        "payload": {
+            "latitude": 48.86,
+            "longitude": 2.3599997,
+            "generationtime_ms": 0.1327991485595703,
+            "utc_offset_seconds": 7200,
+            "timezone": "Europe/Paris",
+            "timezone_abbreviation": "GMT+2",
+            "elevation": 36.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "\u00b0C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T12:45",
+                "interval": 900,
+                "temperature_2m": 17.3,
+                "relative_humidity_2m": 55,
+                "wind_speed_10m": 12.3,
+                "weather_code": 2
+            }
+        }
+    },
+    "Lyon": {
+        "requested_latitude": 45.764,
+        "requested_longitude": 4.8357,
+        "payload": {
+            "latitude": 45.760002,
+            "longitude": 4.8399997,
+            "generationtime_ms": 0.1308917999267578,
+            "utc_offset_seconds": 7200,
+            "timezone": "Europe/Paris",
+            "timezone_abbreviation": "GMT+2",
+            "elevation": 184.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "\u00b0C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T12:45",
+                "interval": 900,
+                "temperature_2m": 17.8,
+                "relative_humidity_2m": 51,
+                "wind_speed_10m": 16.2,
+                "weather_code": 3
+            }
+        }
+    },
+    "ANOMALIE_VILLE": {
+        "requested_latitude": 0.0,
+        "requested_longitude": 0.0,
+        "payload": {
+            "latitude": 0.035149384,
+            "longitude": 0.0,
+            "generationtime_ms": 0.15294551849365234,
+            "utc_offset_seconds": 0,
+            "timezone": "Etc/GMT",
+            "timezone_abbreviation": "GMT",
+            "elevation": 0.0,
+            "current_units": {
+                "time": "iso8601",
+                "interval": "seconds",
+                "temperature_2m": "\u00b0C",
+                "relative_humidity_2m": "%",
+                "wind_speed_10m": "km/h",
+                "weather_code": "wmo code"
+            },
+            "current": {
+                "time": "2026-06-10T10:45",
+                "interval": 900,
+                "temperature_2m": 25.7,
+                "relative_humidity_2m": 84,
+                "wind_speed_10m": 22.8,
+                "weather_code": 1
+            }
+        }
+    }
+}
